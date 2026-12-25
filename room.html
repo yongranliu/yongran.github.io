@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>帧间 · 放映室</title>
-<link rel="stylesheet" href="assets/fonts/core/core.css">
 <link rel="stylesheet" href="assets/fonts/wenkai/wenkai.css">
+<link rel="stylesheet" href="assets/fonts/core/core.css">
 <style>
 :root{--ui:"Journal Sans","PingFang SC","Microsoft YaHei",sans-serif;--display:"Journal Display","Noto Serif SC",serif;--hand:"LXGW WenKai Screen","KaiTi",serif;--glow:120,90,60}
 *{box-sizing:border-box}
@@ -118,7 +118,7 @@ function draw(){
   cx.globalCompositeOperation='source-over';
   const from=Math.max(0,Math.floor(shown-W/2/step-1)),to=Math.min(N-1,Math.ceil(shown+W/2/step+1));
   for(let i=from;i<=to;i++){const x=x0+i*step,n=list[i].n,near=Math.max(0,1-Math.abs(i-shown));
-    cx.globalAlpha=.5+.5*near;cx.drawImage(frames,n%COLS*256,Math.floor(n/COLS)*144,256,144,x,RAIL,FW,FH);cx.globalAlpha=1;
+    cx.globalAlpha=.5+.5*near;cx.fillStyle='#'+list[i].k;cx.fillRect(x,RAIL,FW,FH);if(frames.complete&&frames.naturalWidth)cx.drawImage(frames,n%COLS*256,Math.floor(n/COLS)*144,256,144,x,RAIL,FW,FH);cx.globalAlpha=1;
     if(list[i].r===10){cx.fillStyle='#e8553a';cx.beginPath();cx.arc(x+FW-9,RAIL+9,4,0,7);cx.fill();cx.strokeStyle='#fff6e8';cx.lineWidth=1.5;cx.stroke();}
   }
   cx.strokeStyle='#fbf1df';cx.lineWidth=2;cx.strokeRect(W/2-FW/2-1,RAIL-1,FW+2,FH+2);
@@ -161,9 +161,9 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const id=list
   document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));const i=list.findIndex(f=>f.id===id);shown=Math.max(0,i);show(Math.max(0,i));});
 addEventListener('resize',size);
 
-const ready=i=>new Promise((ok,no)=>{i.onload=ok;i.onerror=no;});
+frames.onload=()=>wake();
 sheet.src='assets/views/sheet.webp';frames.src='assets/views/frames.webp';
-Promise.all([fetch('assets/views/films.json',{cache:'no-cache'}).then(r=>r.json()),ready(sheet),ready(frames)]).then(([d])=>{ROWS=Math.ceil(d.length/COLS);document.documentElement.style.setProperty('--rows',ROWS*100+'%');all=d.map((f,n)=>({...f,n}));const want=Number(new URLSearchParams(location.search).get('id')||2784);list=all.filter(f=>f.s===2||f.r);if(!list.some(f=>f.id===want)){list=all;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode==='all'));}shown=cur=Math.max(0,list.findIndex(f=>f.id===want));size();show(cur);document.fonts?.ready.then(wake);document.body.dataset.ready='1';setTimeout(()=>$('.curtain')?.remove(),2300);});
+Promise.all([fetch('assets/views/films.json',{cache:'no-cache'}).then(r=>r.json())]).then(([d])=>{ROWS=Math.ceil(d.length/COLS);document.documentElement.style.setProperty('--rows',ROWS*100+'%');all=d.map((f,n)=>({...f,n}));const want=Number(new URLSearchParams(location.search).get('id')||2784);list=all.filter(f=>f.s===2||f.r);if(!list.some(f=>f.id===want)){list=all;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode==='all'));}shown=cur=Math.max(0,list.findIndex(f=>f.id===want));size();show(cur);document.fonts?.ready.then(wake);document.body.dataset.ready='1';setTimeout(()=>$('.curtain')?.remove(),2300);});
 </script>
 </body>
 </html>

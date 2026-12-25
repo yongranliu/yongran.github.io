@@ -15,7 +15,7 @@ FULL = {
 }
 
 def used_chars():
-    text = "".join((ROOT / f).read_text("utf-8") for f in ("index.html", "app.js", "music.js"))
+    text = "".join((ROOT / f).read_text("utf-8") for f in ("index.html", "app.js", "music.js", "memory.html", "room.html", "shelf.html"))
     for r in json.loads((ROOT / "data.json").read_text("utf-8"))["records"]:
         text += r["title"] + (r["comment"] or "") + "".join(map(str, r["tags"])) + "".join(map(str, r["userTags"]))
     return {ord(c) for c in text if ord(c) > 31} | set(range(32, 127)) | set(map(ord, "，。、；：？！“”‘’《》（）—…·★☆♡♫↗→←↑↓"))
