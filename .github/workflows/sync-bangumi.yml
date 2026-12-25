@@ -12,7 +12,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: python3 tools/sync_bangumi.py
+      - name: 更新回忆、放映、片架的素材
+        continue-on-error: true # 素材没做成也不耽误片单同步
+        run: |
+          python3 -m pip install --quiet pillow==11.0.0
+          python3 tools/build_views.py
       - name: 有变化才提交
         run: |
           git add data.json metadata.json assets

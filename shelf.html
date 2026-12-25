@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>帧间 · 片架</title>
+<link rel="stylesheet" href="assets/fonts/core/core.css">
+<link rel="stylesheet" href="assets/fonts/wenkai/wenkai.css">
+<style>
+:root{--ui:"Journal Sans","PingFang SC","Microsoft YaHei",sans-serif;--display:"Journal Display","Noto Serif SC",serif;--hand:"LXGW WenKai Screen","KaiTi",serif;--H:240px;--ink:#2b2118;--red:#cf4c36}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-y:scroll}
+body{margin:0;background:#efe4d0;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;max-width:1240px;margin:0 auto;padding:26px 34px 22px}
+.brand{font-family:var(--display);font-size:26px;letter-spacing:.06em}
+.brand small{margin-left:12px;font-family:var(--ui);font-size:14px;letter-spacing:0;color:#77664f}
+.sorts{display:flex;gap:4px;margin-left:auto;padding:4px;border-radius:99px;background:#e2d3b8}
+.sorts button{padding:7px 16px;border-radius:99px;font-size:14px;color:#5f4f3a;white-space:nowrap}
+.sorts button[aria-pressed=true]{background:#fffaf0;color:var(--ink);box-shadow:0 1px 4px rgba(80,50,20,.18)}
+.room-link{font-size:14px;color:#77664f;white-space:nowrap}.room-link:hover{color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:0 34px 70px}
+.row{position:relative;display:flex;align-items:flex-end;height:calc(var(--H) + 26px);padding:0 12px;margin-bottom:44px;background:linear-gradient(180deg,rgba(110,76,36,.17),rgba(110,76,36,.05) 45%,rgba(110,76,36,.14))}
+.row::before,.row::after{content:"";position:absolute;left:0;right:0}
+.row::before{top:-6px;height:6px;background:#b98f5d}
+.row::after{bottom:-16px;left:-8px;right:-8px;height:16px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#d9b27e,#c49a65 40%,#b58853);box-shadow:0 14px 20px -9px rgba(80,48,14,.45)}
+.tag{position:absolute;z-index:3;left:18px;bottom:-25px;padding:5px 13px 5px 11px;border-radius:2px;background:#fffaf0;font-family:var(--display);font-size:15px;box-shadow:0 2px 5px rgba(70,42,12,.35)}
+.tag em{margin-left:12px;font-style:normal;color:#cf4c36}
+.tag b{margin-left:7px;font-weight:400;color:#8b765a}
+.box{position:relative;flex:none;width:var(--w);height:var(--h);border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 78%,rgba(0,0,0,.24)),var(--c);color:var(--k);box-shadow:1px 0 0 rgba(0,0,0,.2);transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.9,.3,1.2)}
+@media (hover:hover){.box:hover{transform:translateY(-16px);z-index:2}}
+.box.away{visibility:hidden}
+.box.lean{margin-left:26px;transform:rotate(-7deg);transform-origin:0 100%}
+@media (hover:hover){.box.lean:hover{transform:rotate(-3deg) translateY(-12px)}}
+.box .t{position:absolute;top:30px;bottom:44px;left:0;right:0;margin:auto;width:fit-content;max-width:calc(100% - 4px);text-wrap:balance;writing-mode:vertical-rl;font-family:var(--display);font-size:var(--f,15px);font-weight:600;line-height:1.12;letter-spacing:.03em;text-align:left;overflow:hidden}
+.box .y{position:absolute;left:0;right:0;bottom:11px;font-size:12px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.box i{position:absolute;left:0;right:0;background:var(--a)}
+.d0 i{top:0;height:18px}
+.d1 i{top:15px;height:2px}.d1 i+i{top:auto;bottom:33px}
+.d2 i{bottom:0;height:34px;opacity:.95}.d2 .y{color:var(--ka)}
+.d3 i{top:9px;height:9px;left:6px;right:6px;border-radius:9px}
+/* 想看的还围着腰封，没拆 */
+.obi::after{content:attr(data-y);position:absolute;left:0;right:-.5px;bottom:0;height:46px;padding-top:23px;font-size:12px;line-height:1;text-align:center;color:#6a5942;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 80%,rgba(0,0,0,.13)),#faf3e4;box-shadow:0 -1px 0 rgba(0,0,0,.14)}
+.obi .t{bottom:54px}.obi .y,.obi.d1 i+i,.obi.d2 i{display:none}
+.obi.d2::before{content:"";position:absolute;left:0;right:0;bottom:50px;height:3px;background:var(--a)}
+.ten{position:absolute;left:50%;bottom:30px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#d9432b;color:#fff8ea;font-family:var(--display);font-size:13px;line-height:22px;text-align:center;box-shadow:0 0 0 1.5px #fff8ea}
+.has-ten .t{bottom:62px}.has-ten.d2 i{height:26px}.has-ten.d1 i+i{bottom:26px}
+/* 搁置的横着躺 */
+.pile{display:flex;flex-direction:column-reverse;align-items:flex-start;flex:none;margin-left:34px}
+.pile .box{width:200px;height:var(--w);border-radius:1px 2px 2px 1px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 16%,rgba(0,0,0,0) 78%,rgba(0,0,0,.24)),var(--c)}
+.pile .box:nth-child(2n){margin-left:9px}.pile .box:nth-child(3n){margin-left:3px}
+.pile .box .t{writing-mode:horizontal-tb;top:0;bottom:0;left:18px;right:44px;margin:auto 0;width:auto;height:fit-content;white-space:nowrap;font-size:13px}
+.pile .box .y{left:auto;right:10px;bottom:0;top:0;height:12px;margin:auto}
+.pile .box i{display:none}
+@media (hover:hover){.pile .box:hover{transform:translateX(12px)}}
+/* 抽出来 */
+dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:none;color:#f8efdf;overflow:hidden}
+dialog::backdrop{background:rgba(35,24,14,.86);opacity:0;transition:opacity .35s}
+dialog.lit::backdrop{opacity:1}
+.pull{display:grid;grid-template-columns:auto minmax(0,420px);place-content:center;align-items:center;gap:90px;height:100%;padding:30px;perspective:1700px}
+.case{position:relative;width:var(--cw);height:var(--ch);transform-style:preserve-3d;transform:rotateY(27deg);cursor:pointer}
+.face{position:absolute;top:0;bottom:0;backface-visibility:hidden}
+.front{inset:0;transform:translateZ(calc(var(--cd)/2));background:var(--c);border-radius:1px 3px 3px 1px;overflow:hidden;box-shadow:inset 3px 0 5px rgba(255,255,255,.18)}
+.front img{width:100%;height:100%;object-fit:cover;display:block}
+.side{left:50%;width:var(--cd);margin-left:calc(var(--cd)/-2);transform:rotateY(-90deg) translateZ(calc(var(--cw)/2))}
+.side .box{height:var(--H);box-shadow:none;transition:none;transform:none!important}
+#gauge{position:absolute;left:-9999px;top:0;visibility:hidden;display:flex}
+.box.one .t{white-space:nowrap}
+.shade{position:absolute;left:4%;right:-6%;bottom:-26px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(16px);transform:translateZ(calc(var(--cd)/-2))}
+.info{opacity:0;transform:translateY(12px);transition:opacity .3s .28s,transform .4s .28s}
+.lit .info{opacity:1;transform:none}
+.info h1{margin:0 0 10px;font-family:var(--display);font-size:clamp(26px,3vw,40px);line-height:1.3;font-weight:600;text-wrap:balance}
+.info .m{margin:0 0 22px;font-size:15px;color:#cdbda4}
+.info .q{margin:0 0 30px;font-family:var(--hand);font-size:21px;line-height:1.7;color:#f3e4ca}
+.info .q b{display:block;margin-bottom:2px;font-family:var(--display);font-size:46px;line-height:1.1;font-weight:600;color:#ff8064}
+.info nav{display:flex;flex-wrap:wrap;gap:12px}
+.info nav a,.info nav button{padding:11px 22px;border-radius:99px;font-size:15px;background:rgba(255,246,230,.13)}
+.info nav a:first-child{background:var(--red);color:#fff}
+.info nav a:hover,.info nav button:hover{filter:brightness(1.18)}
+@media (max-width:760px){
+  :root{--H:200px}
+  header{padding:18px 16px 16px;gap:12px}.brand small{font-size:13px;margin-left:8px}.room-link{margin-left:auto}
+  .sorts{order:3;width:100%;margin:0}.sorts button{flex:1;padding:8px 0}
+  main{padding:0 8px 50px}.row{padding:0 5px;margin-bottom:38px;height:calc(var(--H) + 18px)}.row::after{left:-8px;right:-8px;height:13px;bottom:-13px}
+  .tag{left:12px;bottom:-22px;font-size:14px;padding:4px 10px}
+  .box .t{top:23px;bottom:32px}.box .y{bottom:8px}.d0 i{top:0;height:13px}.d1 i{top:11px}.d1 i+i{bottom:26px}.d2 i{height:26px}
+  .obi::after{height:32px;padding-top:12px}.obi .t{bottom:39px}.obi.d2::before{bottom:35px}
+  .ten{bottom:24px;width:20px;height:20px;line-height:20px;margin-left:-10px;font-size:12px}.has-ten .t{bottom:50px}
+  .pile{margin-left:12px}.pile .box .t{top:0;bottom:0}.pile .box .y{bottom:0}
+  .pull{grid-template-columns:minmax(0,1fr);justify-items:center;gap:44px;padding:20px 24px}
+  .info{width:100%;text-align:center}.info nav{justify-content:center}.info .q{font-size:18px;margin-bottom:20px}.info .q b{font-size:36px}.info .m{margin-bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){.box,.info,dialog::backdrop{transition:none}}
+.views{display:flex;gap:2px;padding:4px;border-radius:99px;background:#e2d3b8;text-shadow:none}.views a{padding:6px 14px;border-radius:99px;font-size:14px;line-height:1.5;white-space:nowrap;color:#5f4f3a;text-decoration:none}.views a[aria-current]{background:#fffaf0;color:#2b2118}
+@media (max-width:760px){.views a{padding:5px 11px;font-size:13px}}
+@media (max-width:760px){.views{margin-left:auto}.brand small{display:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./#collection">帧间<small>豪然的片架</small></a>
+  <div class="sorts" role="group" aria-label="怎么摆"><button data-by="status" aria-pressed="true">看过没</button><button data-by="year" aria-pressed="false">年代</button><button data-by="color" aria-pressed="false">颜色</button><button data-by="thick" aria-pressed="false">厚薄</button></div>
+  <nav class="views" aria-label="换个方式看"><a href="memory.html">回忆</a><a href="room.html">放映</a><a href="shelf.html" aria-current="page">片架</a><a href="./#collection">手账</a></nav></header>
+<main id="shelf"></main>
+<dialog id="pull"><div class="pull"><div class="case"><div class="shade"></div><div class="face side"></div><div class="face front"><img alt=""></div></div><div class="info"><h1></h1><p class="m"></p><p class="q"></p><nav><a class="go">放映</a><a class="open">翻开手账</a><button class="back">放回去</button></nav></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s),R=matchMedia('(prefers-reduced-motion:reduce)').matches,STATUS={1:'想看',2:'看过',3:'在看',4:'搁置',5:'抛弃'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let films=[],by='status',lastW=0;
+const small=()=>innerWidth<=760;
+// 厚度只由话数决定：1 话最薄，167 话最厚
+const thick=f=>Math.round((small()?17:23)+Math.sqrt(f.ep||1)*(small()?3.1:4));
+const lumi=c=>{const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255);return .3*v[0]+.59*v[1]+.11*v[2];};
+const sizes=new Map();
+// 每个片名真的量一遍：先试一列大字，放不下再排两列，字号降到刚好放得下
+function gauge(){
+  sizes.clear();const g=document.createElement('div');g.id='gauge';g.innerHTML=films.map(f=>box(f)).join('');document.body.append(g);
+  let left=[...g.children];const top=small()?14:17;
+  const pass=(one,from,to)=>{for(let s=from;s>=to&&left.length;s-=.5){left.forEach(b=>{b.classList.toggle('one',!!one);b.style.setProperty('--f',s+'px');});
+    left=left.filter(b=>{const t=b.querySelector('.t');if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)return true;sizes.set(+b.dataset.id,[s,one]);return false;});}};
+  pass(1,top,small()?11.5:13);pass(0,top-1,9);left.forEach(b=>sizes.set(+b.dataset.id,[9,0]));g.remove();
+}
+function box(f,cls=''){
+  const w=thick(f),H=small()?200:240,h=f.pl==='TV'?H:H-14;
+  const [size,one]=sizes.get(f.id)||[14,0];
+  const y=f.d.slice(0,4),yy=w<33?"'"+y.slice(2):y;
+  return `<button class="box d${f.id%4}${f.s===1?' obi':''}${f.r===10?' has-ten':''}${one?' one':''}${cls}" data-id="${f.id}" data-y="${yy}" aria-label="${esc(f.t)}，${y} 年，${f.ep} 话，${STATUS[f.s]}" style="--w:${w}px;--h:${h}px;--c:${f.ca};--a:${f.cb};--k:${f.ci};--ka:${lumi(f.cb)>.55?'#2b2118':'#fff8ea'};--f:${size}px"><i></i><i></i><span class="t">${esc(f.t)}</span>${f.r===10?'<span class="ten">神</span>':''}<span class="y">${yy}</span></button>`;
+}
+// 不管怎么摆，看过的都在前面；想看的收成一排，点开才全拿出来
+let openWant=false;
+function groups(){
+  const order={year:()=>0,thick:(a,b)=>b.ep-a.ep||a.d.localeCompare(b.d),color:(a,b)=>{const g=f=>f.cs<.16?1:0;return g(a)-g(b)||(g(a)?a.cl-b.cl:(a.ch+20)%360-(b.ch+20)%360);}}[by]||(()=>0);
+  const pick=(...s)=>films.filter(f=>s.includes(f.s)).sort(order);
+  return by==='status'?[['看过',pick(2)],['在看',pick(3)],['想看',pick(1)]]:[['看过',pick(2,3,4,5)],['想看',pick(1)]];
+}
+function render(animate){
+  const old=new Map();if(animate)document.querySelectorAll('main .box').forEach(b=>old.set(b.dataset.id,b.getBoundingClientRect()));
+  const W=$('#shelf').clientWidth-parseFloat(getComputedStyle($('#shelf')).paddingLeft)*2-(small()?10:24),aside=films.filter(f=>f.s===4||f.s===5);let html='';
+  for(const [name,list] of groups()){const rows=[[]];let x=0;for(const f of list){const w=thick(f);if(x+w>W){rows.push([]);x=0;}rows.at(-1).push(f);x+=w;}
+    const pile=by==='status'&&name==='在看'?aside:[];const need=245;
+    if(pile.length&&x+need>W)rows.push([]);
+    const more=name==='想看'&&rows.length>1;if(more&&!openWant)rows.length=1;
+    rows.forEach((row,i)=>{const last=i===rows.length-1,used=row.reduce((a,f)=>a+thick(f),0),lean=last&&!(more&&!openWant)&&row.length>2&&!pile.length&&W-used>70;
+      html+=`<div class="row">${row.map((f,n)=>box(f,lean&&n===row.length-1?' lean':'')).join('')}${last&&pile.length?`<div class="pile" aria-label="搁置">${pile.map(f=>box(f)).join('')}</div>`:''}${i?'':more?`<button class="tag" id="want" aria-expanded="${openWant}">${name}<b>${list.length}</b><em>${openWant?'收起':'都拿出来'}</em></button>`:`<span class="tag">${name}<b>${list.length}</b></span>`}</div>`;});
+  }
+  $('#shelf').innerHTML=html;
+  if(animate&&!R)document.querySelectorAll('main .box').forEach(b=>{const o=old.get(b.dataset.id),n=b.getBoundingClientRect();if(!o||(n.top>innerHeight+300&&o.top>innerHeight+300))return;const end=getComputedStyle(b).transform;b.animate([{transform:`translate(${o.left-n.left}px,${o.top-n.top}px)`},{transform:end==='none'?'none':end}],{duration:620,delay:Math.min(260,Math.random()*200),easing:'cubic-bezier(.3,.9,.3,1)',fill:'backwards'});});
+}
+let from=null,anim=null;const dlg=$('#pull'),cs=$('.case');
+function startAt(){const a=from.getBoundingClientRect(),b=cs.parentElement.getBoundingClientRect(),cw=cs.offsetWidth,ch=cs.offsetHeight,cx=b.left+cs.offsetLeft+cw/2,cy=b.top+cs.offsetTop+ch/2,flat=from.closest('.pile'),s=(flat?a.width:a.height)/ch;
+  return `translate(${a.left+a.width/2-cx}px,${a.top+a.height/2-cy}px) scale(${s}) ${flat?'rotateZ(-90deg) ':''}rotateY(90deg)`;}
+function pull(b){const f=films.find(f=>f.id===+b.dataset.id);from=b;
+  const ch=Math.min(small()?300:500,innerHeight*(small()?.42:.68)),k=ch/(small()?200:240),v=cs.style;v.setProperty('--ch',ch+'px');v.setProperty('--cw',ch*.707+'px');v.setProperty('--cd',thick(f)*k+'px');v.setProperty('--c',f.ca);
+  $('.side').innerHTML=`<div style="zoom:${k}">${box(f).replace('<button','<div').replace('</button>','</div>')}</div>`;
+  const im=$('.front img');im.src=''+f.cv;im.alt=f.t+'封面';
+  $('.info h1').textContent=f.t;$('.info .m').textContent=[f.d.slice(0,4)+' 年',f.pl,f.ep+' 话',STATUS[f.s]].join(' · ');const q=$('.info .q');q.textContent='';q.hidden=!f.r&&!f.c;if(f.r){const x=document.createElement('b');x.textContent=f.r;q.append(x);}q.append(f.c);
+  $('.go').href='room.html?id='+f.id;$('.open').href='./#anime/'+f.id;
+  dlg.showModal();b.classList.add('away');requestAnimationFrame(()=>dlg.classList.add('lit'));
+  if(!R)anim=cs.animate([{transform:startAt()},{transform:'translate(0,0) scale(1) rotateY(27deg)'}],{duration:720,easing:'cubic-bezier(.25,.9,.25,1)',fill:'backwards'});
+}
+function putBack(){if(!dlg.open||!from)return;dlg.classList.remove('lit');const end=()=>{dlg.close();from?.classList.remove('away');from?.focus({preventScroll:true});from=null;};if(R)return end();
+  cs.animate([{transform:getComputedStyle(cs).transform},{transform:startAt()}],{duration:430,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(a=>{end();a.cancel();});}
+document.addEventListener('click',e=>{const b=e.target.closest('main .box');if(b)return pull(b);if(dlg.open&&!e.target.closest('.info a')&&(e.target.closest('.back')||!e.target.closest('.info,.case')))putBack();
+  if(e.target.closest('#want')){openWant=!openWant;const y=$('#want').getBoundingClientRect().top;render(true);scrollBy(0,$('#want').getBoundingClientRect().top-y);$('#want').focus({preventScroll:true});return;}
+  const s=e.target.closest('[data-by]');if(s){by=s.dataset.by;document.querySelectorAll('[data-by]').forEach(x=>x.setAttribute('aria-pressed',x===s));render(true);}});
+dlg.addEventListener('cancel',e=>{e.preventDefault();putBack();});
+// 盒子跟着鼠标或手指转一点，能看到书脊和封面
+dlg.addEventListener('pointermove',e=>{if(!R&&dlg.classList.contains('lit'))cs.style.transform=`rotateY(${27+(e.clientX/innerWidth-.35)*-46}deg) rotateX(${(e.clientY/innerHeight-.5)*-10}deg)`;});
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;gauge();render();}});
+fetch('assets/views/films.json',{cache:'no-cache'}).then(r=>r.json()).then(async d=>{films=d;await Promise.race([document.fonts.load('600 16px "Journal Display"',d.map(f=>f.t).join('')),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});gauge();lastW=innerWidth;render();document.body.dataset.ready='1';});
+</script>
+</body>
+</html>
