@@ -1,0 +1,23 @@
+name: 同步 Bangumi 收藏
+on:
+  schedule:
+    - cron: "17 20 * * *" # 每天北京时间 4:17
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync-bangumi
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sync_bangumi.py
+      - name: 有变化才提交
+        run: |
+          git add data.json metadata.json assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "同步 Bangumi 收藏"
+          git push
